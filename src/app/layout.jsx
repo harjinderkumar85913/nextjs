@@ -1,4 +1,3 @@
-// app/layout.js or app/layout.jsx
 import { Geist, Geist_Mono } from "next/font/google";
 
 const geistSans = Geist({
@@ -12,20 +11,40 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "ABC Hair Saloon - Best Salon in Bhikhowal",
-  description: "ABC Hair Saloon provides professional men's and baby haircuts in Bhikhowal. Book your appointment today!",
-  keywords: "ABC Hair Saloon, Best Salon Bhikhowal, Men's Haircut Bhikhowal, Baby Haircut Bhikhowal, Hair Styling Bhikhowal",
+  title: "Jassal Brother Salon – Best Men's & Kids Haircut in Bhikhowal",
+  description:
+    "Jassal Brother Salon offers stylish men's and kids' haircuts in Bhikhowal, Punjab. Expert stylists, modern grooming, and friendly service. Visit today!",
+  keywords:
+    "Jassal Brother Salon, best salon Bhikhowal, men's haircut Bhikhowal, baby haircut Bhikhowal, hair stylist Bhikhowal, salon near me, grooming Bhikhowal",
+  authors: [{ name: "Jassal Brother Salon", url: "https://jassalbrother.xyz" }],
   openGraph: {
-    title: "ABC Hair Saloon - Best Salon in Bhikhowal",
-    description: "Professional men's and baby haircuts in Bhikhowal. Premium grooming services at ABC Hair Saloon.",
-   
-    siteName: "ABC Hair Saloon",
-   
-    locale: "en_US",
+    title: "Jassal Brother Salon – Best Hair Salon in Bhikhowal",
+    description:
+      "Professional men's and kids' haircuts in Bhikhowal. Experience premium grooming at Jassal Brother Salon.",
+    url: "https://jassalbrother.xyz",
+    siteName: "Jassal Brother Salon",
+    images: [
+      {
+        url: "https://jassalbrother.xyz/images/salon-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jassal Brother Salon Bhikhowal",
+      },
+    ],
+    locale: "en_IN",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jassal Brother Salon – Best Salon in Bhikhowal",
+    description:
+      "Get the perfect haircut in Bhikhowal at Jassal Brother Salon. Expert grooming for men & kids.",
+    images: ["https://jassalbrother.xyz/images/salon-banner.jpg"],
+  },
+  alternates: {
+    canonical: "https://jassalbrother.xyz",
+  },
 };
-
 
 export default function RootLayout({ children }) {
   return (
@@ -52,33 +71,41 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
 
+        {/* Preconnect for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
+
+        {/* Schema.org - Local Business */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "HairSalon",
-              "name": "ABC Hair Saloon",
-              "image": "https://yourwebsite.com/images/salon-banner.jpg",
+              "name": "Jassal Brother Salon",
+              "url": "https://jassalbrother.xyz",
+              "image": "https://jassalbrother.xyz/images/salon-banner.jpg",
+              "description":
+                "Professional haircuts and styling for men and kids in Bhikhowal, Punjab.",
               "priceRange": "₹₹",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Your Street Address",
+                "streetAddress": "Near Petrol Pump, Bhikhowal",
                 "addressLocality": "Bhikhowal",
                 "addressRegion": "Punjab",
-                "postalCode": "XXXXXX",
-                "addressCountry": "IN"
+                "postalCode": "146001",
+                "addressCountry": "IN",
               },
               "telephone": "+91XXXXXXXXXX",
-             
-              "openingHours": "Mo,Tu,We,Th,Fr,Sa 09:00-20:00",
+              "openingHours": ["Mo-Sa 09:00-20:00"],
               "sameAs": [
                 "https://www.facebook.com/yourpage",
-                "https://www.instagram.com/yourpage"
-              ]
-            })
+                "https://www.instagram.com/yourpage",
+                "https://maps.google.com/?q=Jassal+Brother+Salon+Bhikhowal",
+              ],
+            }),
           }}
-          />
+        />
       </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
